@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Wikidown",
+  "version": "0.1.0",
+  "description": "Convert DeepWiki and Devin Wiki pages to Markdown and download them as a ZIP",
+  "permissions": [
+    "activeTab",
+    "downloads",
+    "storage",
+    "scripting",
+    "tabs",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "https://deepwiki.com/*",
+    "https://app.devin.ai/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://deepwiki.com/*",
+        "https://app.devin.ai/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  }
+} 
